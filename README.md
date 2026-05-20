@@ -71,6 +71,14 @@ Verified sample:
 }
 ```
 
+## Deploy
+
+This app should be hosted as a Node web service, not a static-only site.
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/Pactle/NIC-distance)
+
+Deployment details are in `docs/deployment.md`.
+
 Replay tests:
 
 ```powershell
