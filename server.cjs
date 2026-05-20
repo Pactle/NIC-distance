@@ -273,6 +273,10 @@ const server = http.createServer(async (req, res) => {
   try {
     const reqUrl = new URL(req.url, `http://${req.headers.host}`);
 
+    if (req.method === "GET" && reqUrl.pathname === "/healthz") {
+      json(res, 200, { ok: true });
+      return;
+    }
     if (req.method === "GET" && reqUrl.pathname === "/") {
       serveFile(res, path.join(publicDir, "index.html"), "text/html; charset=utf-8");
       return;

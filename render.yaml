@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nic-distance-desk
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NIC_BASE_URL
+        value: https://einvoice1.gst.gov.in
+      - key: NIC_PAGE_PATH
+        value: /Others/GetPinCodeDistance
+      - key: NIC_CAPTCHA_PATH
+        value: /get-captcha-image

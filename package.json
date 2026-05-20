@@ -1,0 +1,17 @@
+{
+  "name": "nic-distance-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Proxied NIC PIN distance lookup UI with manual captcha entry.",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node --check server.cjs && node --check scripts/raw-http-pincode-distance.cjs && node --check scripts/ocr-space-image.cjs"
+  },
+  "dependencies": {
+    "jsdom": "^25.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

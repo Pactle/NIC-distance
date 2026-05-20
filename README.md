@@ -5,6 +5,8 @@ This folder contains a small reverse-engineering/debugging kit for NIC PIN-to-PI
 ## Files
 
 - `docs/findings.md` - technical findings report.
+- `docs/captcha-automation-policy.md` - compliant captcha/OCR policy and future architecture notes.
+- `docs/deployment.md` - hosting instructions for Render/Railway-style Node services.
 - `server.cjs` - local frontend + backend proxy that displays the NIC captcha, accepts manual captcha entry, submits to NIC, and renders the distance.
 - `public/` - local frontend assets.
 - `scripts/raw-http-pincode-distance.cjs` - raw HTTP prototype with cookie jar, captcha download, manual captcha prompt, POST submit, and HTML result parsing.
