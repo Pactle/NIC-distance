@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PinCodeDistance - nic.einvoice.web</title>
+    <!-- css files -->
+        <link href="/css/commonstyle.min.css" rel="stylesheet" defer />
+
+    <link href="/lib/bootstrap/dist/css/bootstrap.css" rel="stylesheet" />
+    <link href="/lib/font-awesome/css/all.css" rel="stylesheet" defer />
+
+    
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="headermain">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Logo -->
+                <div class="col-lg-5 col-md-4 col-sm-6 col-xl-5 form-inline">
+                    <a href="#"><img class="img-fluid" align="middle" src="/Images/ind.png" alt="Logo"></a>
+                    <h2 class="logoh2 pl-2">
+                        GOODS AND SERVICES TAX<br />
+                        e - INVOICE SYSTEM
+                    </h2>
+                </div>
+                <div id="logo" class="col-lg-2 col-md-2 col-sm-2 col-xl-2 form-inline">
+                      <h2 class="logoh2 pl-2"> <b>e-Invoice 1 Portal</b></h2>
+                    <!-- /Logo -->
+                    <!-- Gstlogo -->
+                </div>
+                <div id="logo" class="col-lg-5 col-md-6 col-sm-4 col-xl-5 text-right">
+                    <a href="#"><img class="img-fluid pt-xl-3 pt-lg-3 pt-md-2 pt-sm-3" src="/images/Gstlogo.png" alt="Logo"></a>
+                    <a href="#"><img class="img-fluid pt-xl-3 pt-lg-3 pt-md-2 pt-sm-3" src="/Images/nic-logo.png" alt="Nic Logo"></a>
+                </div>
+
+                <!-- /Gstlogo -->
+
+
+            </div>
+        </div>
+    </header>
+    <!-- /Header -->
+    <!-- Lower Header opened -->
+    <div id="lower-header" class="headerbottom">
+        <div class="container-fluid">
+            <div class="row">
+
+                <div class="col-xl-2 col-lg-3 col-md-3 col-sm-3 col-4">
+                    <ul class="nav navbar-nav homeprofileiconul">
+                        <li class="pr-2">
+                            <a href="/Home/MainMenu"><i class="fa fa-home"></i></a>
+                        </li>
+                        <li class="pl-2 pr-3"><a href="#" data-toggle="modal" data-target="#myModal"><i class="fa fa-user"></i></a></li>
+                                <li class="btn btn-sm btn-primary py-0">
+                                    <a class="text-white" href="/SignleSignon/EwayBill"> <i class="fas fa-truck-moving"></i> e-Way bill Portal  </a>
+                                </li>
+                    </ul>
+                </div>
+
+                <div class="col-xl-4 col-lg-5 col-md-5 col-sm-5 col-8 text-center">
+
+                    <p class="mb-0 tradenamegstinheading"></p>
+
+                </div>
+
+                <div class="col-xl-4 col-lg-5 col-md-5 col-sm-5 col-8 text-center">
+
+                    <p class="mb-0 tradenamegstinheading"></p>
+
+                </div>
+
+
+
+                <div class="col-xl-2 col-lg-2 col-md-2 col-sm-2 col-3">
+                            <ul class="nav navbar-nav float-right">
+                                <li>
+                            <a  href="/Home/Logout"><i class="fa fa-power-off"></i></a>
+                                </li>
+                            </ul>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Lower Header closed -->
+
+
+    <div class="body-content">
+
+        
+
+<input type="hidden" id="hiddenPageName" value="GetPinCodeDistance" />
+
+<link href="/css/Loading.css" rel="stylesheet" />
+<script src="/lib/jquery/dist/jquery.js"></script>
+<div class="loading">
+    Loading&#8251;
+</div>
+
+
+<div class="headerbottom">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-xs-12 col-12">
+                <ul class="nav navbar-nav">
+                    <li><a href="/"><i class="fa fa-home"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <form id="FormPincodeSearch" method="post" action="/Others/GetPinCodeDistance">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-lg-12 col-xl-12">
+                <h4 class="formtitle"><b class="einvoicetitle">Pin to Pin distance Search</b></h4>
+                <p class="float-right starmarkp">[<i class="fas fa-star-of-life starmark"></i>indicates mandatory fields]</p>
+            </div>
+            <div class=" col-md-10 col-xl-8 col-lg-10 col-md-12 col-sm-12 col-12">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-xl-12 col-lg-12 col-sm-12 col-md-12 col-12 bg-light pt-3 pb-2 borderradius10px">
+                        <div class="form-row">
+                            <div class="col-sm-3 col-lg-3 col-xl-3 col-md-3 col-12 ml-auto">
+                                <label class="control-label required mt-2">PIN Code:</label>
+                                <label class="control-label  mt-2 ml-xl-5 pl-xl-3 ml-lg-5 pl-lg-3 ml-md-5 pl-md-1">From:</label>
+                            </div>
+                            <div class="col-sm-8 col-lg-8 col-xl-8 col-md-8 col-12 form-inline">
+                                <input type="text" id="FromPincode" class="form-control txtfields" minlength="6" maxlength="6" required autocomplete="off" name="PincodeDistance.FromPincode" value="560037" />
+                                <label class="control-label  ml-2 mr-xl-3 mr-lg-3 mr-md-3">To:</label>
+                                <input type="text" id="ToPincode" class="form-control txtfields" minlength="6" maxlength="6" required autocomplete="off" name="PincodeDistance.ToPincode" value="201310" />
+                            </div>
+                            <div class="col-sm-3 col-lg-3 col-xl-3 col-md-3 col-12 ml-auto">
+                                 
+                            </div>
+                            <div class="col-sm-8 col-lg-8 col-xl-8 col-md-8 col-12 form-inline">
+                               
+                            </div>
+
+                        </div>
+                        <div class="form-row">
+                            <div class="col-sm-8 col-lg-8 col-xl-8 col-md-8 col-12 ml-auto">
+                                <img id="captcha_image" src="/get-captcha-image" class="img-fluid">
+                                <a id="captcha_reload" href="#" tabindex="-1"><i class="fas fa-sync-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="col-sm-8 col-lg-8 col-xl-8 col-md-8 col-12 ml-auto form-inline">
+                                <input type="text" name="CaptchaCode" class="form-control txtfields" required placeholder="Enter Above Captcha" id="txtCaptchaCode" maxlength="6" autocomplete="off" data-val="true" data-val-required="Enter Captcha" value="3LAU2D" />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col-sm-12 col-lg-12 col-xl-12 col-md-12 col-12 text-center mt-2">
+                                <button type="submit" name="submit" class="btn btn-primary" value="Save">Go</button>
+                                <a class="btn btn-danger" href="/">Exit</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                        <div class="table-responsive overflowyauto">
+                            <table class="tblGetinDetails table table-bordered table-hover table-striped width80margin0auto">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center bg-primary p-2 font16 navbarmodultitle" colspan="8">
+                                            Pincode Distance
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tr>
+                                    <td><strong>From Pincode</strong></td>
+                                    <td><strong>To Pincode</strong></td>
+                                    <td><strong>Distance( KM )</strong></td>
+                                </tr>
+
+                                <tr>
+                                    <td id="response">560037</td>
+                                    <td>201310</td>
+                                    <td>2126 </td>
+                                </tr>
+
+                            </table>
+                        </div>
+            </div>
+        </div>
+    <input name="__RequestVerificationToken" type="hidden" value="CfDJ8C4TYlOt9FRLh1bmqew_UhAZs995e-qvLS52xqUYgHodNvbD3TnoArVkUj6LjUUpMZPJ6aWGc3ejB_vNZTB96MbpqPad1vSM9uuVfNs5TLT5CnQ5uiVPdQE80SgS0o8Ayq4dvoOsxM-imCd_UdtCQMg" /></form>
+    <div class="divError">
+    </div><br /><br />
+
+</div>
+
+
+
+    </div>
+
+
+    <!-- Lower Footer -->
+    <div id="lower-footer" class="navbar-fixed-bottom fixed-bottom footerbottom">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-4 col-xl-6 col-12">
+                    <div class="content text-sm-left">
+                        <p class="copyright">Version 1.01</p>
+                    </div>
+                </div>
+
+
+                <div class="col-lg-6 col-md-6 col-sm-8 col-xl-6 col-12">
+                    <div class="content text-right">
+                        <p class="copyright">© 2022 - Powered By National Informatics Centre.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- /Lower Footer -->
+
+    <script src="/lib/jquery/dist/jquery.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.js"></script>
+
+    
+    <link href="/css/requiredafter.css" rel="stylesheet" />
+    <script src="/js/ValidateInvoice.min.js?v=1.0.1"></script>
+    <script src="/js/common.min.js"></script>
+
+
+</body>
+</html>

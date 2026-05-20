@@ -1,0 +1,141 @@
+const form = document.querySelector("#distanceForm");
+const fromPin = document.querySelector("#fromPin");
+const toPin = document.querySelector("#toPin");
+const captchaCode = document.querySelector("#captchaCode");
+const captchaImage = document.querySelector("#captchaImage");
+const reloadCaptcha = document.querySelector("#reloadCaptcha");
+const goButton = document.querySelector("#goButton");
+const resetButton = document.querySelector("#resetButton");
+const statusEl = document.querySelector("#status");
+const debugOutput = document.querySelector("#debugOutput");
+const resultWrap = document.querySelector("#resultWrap");
+const resultFrom = document.querySelector("#resultFrom");
+const resultTo = document.querySelector("#resultTo");
+const resultDistance = document.querySelector("#resultDistance");
+const tableFrom = document.querySelector("#tableFrom");
+const tableTo = document.querySelector("#tableTo");
+const tableDistance = document.querySelector("#tableDistance");
+const sessionState = document.querySelector("#sessionState");
+
+let currentSessionId = null;
+
+function setStatus(message, isError = false) {
+  statusEl.textContent = message;
+  statusEl.classList.toggle("error", isError);
+}
+
+function setBusy(isBusy) {
+  goButton.disabled = isBusy;
+  reloadCaptcha.disabled = isBusy;
+}
+
+function showDebug(data) {
+  debugOutput.textContent = JSON.stringify(data, null, 2);
+}
+
+async function requestJson(url, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+  return data;
+}
+
+async function loadCaptcha() {
+  setBusy(true);
+  setStatus("Loading NIC captcha...");
+  sessionState.textContent = "Preparing";
+  resultWrap.classList.add("hidden");
+  captchaCode.value = "";
+
+  try {
+    const session = await requestJson("/api/session", {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
+    currentSessionId = session.sessionId;
+    captchaImage.src = `${session.captchaUrl}?t=${Date.now()}`;
+    showDebug({
+      sessionId: session.sessionId,
+      pageUrl: session.pageUrl,
+      action: session.action,
+      hidden: session.hidden,
+      cookies: Object.keys(session.cookies || {}),
+    });
+    sessionState.textContent = "Ready";
+    setStatus("Enter the captcha shown from NIC, then press Go.");
+  } catch (error) {
+    sessionState.textContent = "Error";
+    setStatus(error.message, true);
+    showDebug({ error: error.message });
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function submitDistance(event) {
+  event.preventDefault();
+  if (!currentSessionId) {
+    setStatus("Refresh captcha first.", true);
+    return;
+  }
+
+  setBusy(true);
+  setStatus("Submitting to NIC...");
+  sessionState.textContent = "Submitting";
+  resultWrap.classList.add("hidden");
+
+  try {
+    const data = await requestJson("/api/distance", {
+      method: "POST",
+      body: JSON.stringify({
+        sessionId: currentSessionId,
+        from: fromPin.value.trim(),
+        to: toPin.value.trim(),
+        captcha: captchaCode.value.trim().toUpperCase(),
+      }),
+    });
+
+    showDebug(data);
+    if (data.result && data.result.distance != null) {
+      resultFrom.textContent = data.result.from;
+      resultTo.textContent = data.result.to;
+      resultDistance.textContent = data.result.distance;
+      tableFrom.textContent = data.result.from;
+      tableTo.textContent = data.result.to;
+      tableDistance.textContent = data.result.distance;
+      resultWrap.classList.remove("hidden");
+      sessionState.textContent = "Complete";
+      setStatus("Distance received from NIC.");
+    } else {
+      sessionState.textContent = "Retry";
+      setStatus(data.result?.errorText || "NIC did not return a distance. Refresh captcha and try again.", true);
+    }
+  } catch (error) {
+    sessionState.textContent = "Error";
+    setStatus(error.message, true);
+    showDebug({ error: error.message });
+  } finally {
+    setBusy(false);
+  }
+}
+
+form.addEventListener("submit", submitDistance);
+captchaCode.addEventListener("input", () => {
+  captchaCode.value = captchaCode.value.replace(/[^a-z0-9]/gi, "").toUpperCase();
+});
+reloadCaptcha.addEventListener("click", loadCaptcha);
+resetButton.addEventListener("click", () => {
+  fromPin.value = "";
+  toPin.value = "";
+  captchaCode.value = "";
+  resultWrap.classList.add("hidden");
+  loadCaptcha();
+});
+
+loadCaptcha();

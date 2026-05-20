@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Distance Desk</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">DD</span>
+        <span>Distance Desk</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#lookup">Lookup</a>
+        <a href="#resultWrap">Results</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">NIC distance workflow</p>
+          <h1>PIN distance in one clean workspace.</h1>
+          <p class="lede">Capture the live NIC captcha, submit the lookup, and keep the returned distance visible without leaving this screen.</p>
+        </div>
+        <div class="hero-meta" aria-label="Workflow status">
+          <div>
+            <span>Session</span>
+            <strong id="sessionState">Preparing</strong>
+          </div>
+          <div>
+            <span>Source</span>
+            <strong>NIC</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="lookup" class="workspace">
+        <form id="distanceForm" class="lookup-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Pin to pin search</p>
+              <h2>Distance request</h2>
+            </div>
+            <span class="pill">Manual captcha</span>
+          </div>
+
+          <div class="pin-grid">
+            <label>
+              <span>From PIN</span>
+              <input id="fromPin" name="fromPin" type="text" inputmode="numeric" minlength="6" maxlength="6" required autocomplete="off" placeholder="Enter 6 digit PIN">
+            </label>
+            <label>
+              <span>To PIN</span>
+              <input id="toPin" name="toPin" type="text" inputmode="numeric" minlength="6" maxlength="6" required autocomplete="off" placeholder="Enter 6 digit PIN">
+            </label>
+          </div>
+
+          <div class="captcha-block">
+            <div class="captcha-head">
+              <span>NIC captcha</span>
+              <button id="reloadCaptcha" class="icon-button" type="button" title="Reload captcha" aria-label="Reload captcha">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 11a8 8 0 0 0-14.2-5L4 8m0 0V3m0 5h5M4 13a8 8 0 0 0 14.2 5L20 16m0 0v5m0-5h-5" />
+                </svg>
+              </button>
+            </div>
+            <img id="captchaImage" alt="NIC captcha">
+            <label class="captcha-input">
+              <span>Captcha code</span>
+              <input id="captchaCode" name="captchaCode" type="text" maxlength="6" required autocomplete="off" placeholder="Enter code">
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="goButton" class="primary" type="submit">Get distance</button>
+            <button id="resetButton" class="secondary" type="button">Reset</button>
+          </div>
+          <div id="status" class="status">Loading NIC captcha...</div>
+        </form>
+
+        <aside id="resultWrap" class="result-panel hidden">
+          <p class="eyebrow">Returned distance</p>
+          <div class="distance-line">
+            <strong id="resultDistance"></strong>
+            <span>KM</span>
+          </div>
+          <div class="route-line">
+            <span id="resultFrom"></span>
+            <span class="route-arrow">to</span>
+            <span id="resultTo"></span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>From Pincode</th>
+                <th>To Pincode</th>
+                <th>Distance( KM )</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td id="tableFrom"></td>
+                <td id="tableTo"></td>
+                <td id="tableDistance"></td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </section>
+
+      <details class="debug">
+        <summary>Debug details</summary>
+        <pre id="debugOutput"></pre>
+      </details>
+    </main>
+
+    <footer>
+      <span>Local NIC proxy</span>
+      <span>Session captcha is handled manually.</span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
