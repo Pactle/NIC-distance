@@ -74,13 +74,22 @@ async function requestJson(url, options = {}) {
   return data;
 }
 
-async function loadCaptcha() {
+function clearRequestFields() {
+  fromPin.value = "";
+  toPin.value = "";
+  freightRate.value = "";
+  captchaCode.value = "";
+}
+
+async function loadCaptcha({ keepResult = false, readyMessage = "Enter the captcha shown from NIC, then press Go." } = {}) {
   setBusy(true);
   setStatus("Loading NIC captcha...");
   sessionState.textContent = "Preparing";
-  resultWrap.classList.add("hidden");
-  latestDistance = null;
-  freightTotalWrap.classList.add("hidden");
+  if (!keepResult) {
+    resultWrap.classList.add("hidden");
+    latestDistance = null;
+    freightTotalWrap.classList.add("hidden");
+  }
   captchaCode.value = "";
 
   try {
@@ -98,7 +107,7 @@ async function loadCaptcha() {
       cookies: Object.keys(session.cookies || {}),
     });
     sessionState.textContent = "Ready";
-    setStatus("Enter the captcha shown from NIC, then press Go.");
+    setStatus(readyMessage);
   } catch (error) {
     sessionState.textContent = "Error";
     setStatus(error.message, true);
@@ -143,15 +152,28 @@ async function submitDistance(event) {
       updateFreightTotal();
       resultWrap.classList.remove("hidden");
       sessionState.textContent = "Complete";
-      setStatus("Distance received from NIC.");
+      clearRequestFields();
+      await loadCaptcha({
+        keepResult: true,
+        readyMessage: "Distance received. Fresh captcha ready for the next request.",
+      });
     } else {
       sessionState.textContent = "Retry";
-      setStatus(data.result?.errorText || "NIC did not return a distance. Refresh captcha and try again.", true);
+      const message = data.result?.errorText || "NIC did not return a distance.";
+      clearRequestFields();
+      setStatus(`${message} Loading a fresh captcha...`, true);
+      await loadCaptcha({
+        readyMessage: `${message} Fresh captcha ready; try again.`,
+      });
     }
   } catch (error) {
     sessionState.textContent = "Error";
-    setStatus(error.message, true);
+    clearRequestFields();
+    setStatus(`${error.message} Loading a fresh captcha...`, true);
     showDebug({ error: error.message });
+    await loadCaptcha({
+      readyMessage: `Previous request failed: ${error.message}. Fresh captcha ready; try again.`,
+    });
   } finally {
     setBusy(false);
   }
@@ -164,10 +186,7 @@ captchaCode.addEventListener("input", () => {
 freightRate.addEventListener("input", updateFreightTotal);
 reloadCaptcha.addEventListener("click", loadCaptcha);
 resetButton.addEventListener("click", () => {
-  fromPin.value = "";
-  toPin.value = "";
-  freightRate.value = "";
-  captchaCode.value = "";
+  clearRequestFields();
   latestDistance = null;
   freightTotalWrap.classList.add("hidden");
   resultWrap.classList.add("hidden");

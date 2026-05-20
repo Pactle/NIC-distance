@@ -47,6 +47,8 @@ NIC_CAPTCHA_PATH=/get-captcha-image
 
 Render will provide `PORT` automatically.
 
+The blueprint sets `region: singapore`. This matters because NIC endpoints may time out from some US/EU hosting regions. If an existing Render service was already created in Oregon or another region, Render cannot move it in place. Create a new service/Blueprint in Singapore, or delete and recreate the service using the updated `render.yaml`.
+
 ## Railway
 
 Railway can run the app using:
@@ -93,3 +95,4 @@ http://127.0.0.1:8787/healthz
 - Add caching before high-volume usage.
 - Use HTTPS on the public host.
 - Expect upstream NIC throttling if many users submit requests from one hosted IP.
+- If `/api/session` returns `Timed out: GET https://einvoice1.gst.gov.in/Others/GetPinCodeDistance`, the deployed host cannot reach NIC from that region. Redeploy in Singapore or use an India/South-Asia VPS.
